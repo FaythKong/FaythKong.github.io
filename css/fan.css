@@ -183,7 +183,8 @@ body .button-hover:hover::before {
 }
 #welcome-screen .welcome-message {
   padding: 24px;
-  font-size: 28px;
+  font-size: 48px;
+  font-weight: 600;
   text-align: center;
   letter-spacing: 0.04em;
   animation: welcome-message-in 0.7s ease both;
@@ -194,7 +195,7 @@ body .button-hover:hover::before {
 }
 @media screen and (max-width: 600px) {
   #welcome-screen .welcome-message {
-    font-size: 22px;
+    font-size: 34px;
   }
 }
 @-moz-keyframes welcome-message-in {
@@ -2338,7 +2339,7 @@ body .button-hover:hover::before {
     transform: translate(-50%, -50%);
     padding: 20px;
     width: 600px;
-    background: rgba(0,0,0,0.9);
+    background: rgba(30,144,255,0.78);
     box-shadow: 0 0 32px rgba(255,255,255,0.2);
     border-radius: 4px;
   }
@@ -4540,7 +4541,7 @@ body .button-hover:hover::before {
     transform: translate(-50%, -50%);
     padding: 20px;
     width: 600px;
-    background: rgba(0,0,0,0.9);
+    background: rgba(30,144,255,0.78);
     box-shadow: 0 0 32px rgba(255,255,255,0.2);
     border-radius: 4px;
   }
@@ -6693,7 +6694,7 @@ body .button-hover:hover::before {
     transform: translate(-50%, -50%);
     padding: 0.2rem;
     width: 6rem;
-    background: rgba(0,0,0,0.9);
+    background: rgba(30,144,255,0.78);
     box-shadow: 0 0 0.32rem rgba(255,255,255,0.2);
     border-radius: 0.04rem;
   }
