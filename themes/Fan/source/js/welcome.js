@@ -6,17 +6,6 @@
     var dismissing = false;
     var dismissFallback = null;
 
-    function showWelcome() {
-        welcomeActive = true;
-        dismissing = false;
-        if (dismissFallback) {
-            window.clearTimeout(dismissFallback);
-            dismissFallback = null;
-        }
-        screen.hidden = false;
-        screen.classList.remove('welcome-screen-fade-out');
-    }
-
     function dismissWelcome() {
         if (!welcomeActive || dismissing) return;
         dismissing = true;
@@ -45,14 +34,8 @@
     }
 
     // The initial welcome screen stays visible until the visitor interacts.
-    showWelcome();
+    screen.hidden = false;
+    screen.classList.remove('welcome-screen-fade-out');
     document.addEventListener('pointerdown', dismissWelcome);
     document.addEventListener('keydown', dismissWelcome);
-
-    document.addEventListener('click', function (event) {
-        var homeLink = event.target.closest && event.target.closest('.home-menu-item');
-        if (!homeLink || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        // PJAX navigates underneath the overlay so the music iframe keeps playing.
-        showWelcome();
-    });
 }());
