@@ -21,7 +21,6 @@
 }
 #footer #side-button.close {
   transition: $transition-delay;
-  transform: rotate(180deg);
 }
 #footer .right-content {
   display: flex;

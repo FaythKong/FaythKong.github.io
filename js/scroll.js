@@ -3,20 +3,22 @@
     /**
      * @description 监听滚动高度，是否显示返回顶部
      */
+    function setButtonVisible(selector, visible) {
+        var button = $(selector);
+        if (button.data('fan-visible') === visible) return;
+        button.data('fan-visible', visible);
+        button.velocity('stop').velocity({opacity: visible ? 1 : 0}, {
+            duration: 300,
+            display: visible ? 'block' : 'none'
+        });
+    }
+
     function myCustomFn(el) {
-        if (el.mcs.top < -600) {
-            if ($('#return-top').css('opacity') === '0') {
-                $('#return-top').velocity('stop').velocity({opacity: 1}, {
-                    duration: 500,
-                    display: 'block'
-                });
-            }
-        } else {
-            $('#return-top').velocity('stop').velocity({opacity: 0}, {
-                duration: 500,
-                display: 'none'
-            });
-        }
+        var topPct = el.mcs && Number(el.mcs.topPct);
+        var atTop = isFinite(topPct) ? topPct <= 0 : el.mcs.top >= -2;
+        var atBottom = isFinite(topPct) && topPct >= 100;
+        setButtonVisible('#return-top', !atTop);
+        setButtonVisible('#return-bottom', !atBottom);
     }
 
     /**
@@ -43,6 +45,13 @@
         });
     });
 
+    $('#return-bottom').on('click', function () {
+        $('#content-outer').mCustomScrollbar('scrollTo', 'bottom', {
+            scrollInertia: 1000,
+            scrollEasing: 'easeInOut'
+        });
+    });
+
     /**
      * @description 滚动条修饰 - jquery 插件
      */
@@ -50,6 +59,9 @@
         theme: 'minimal',
         axis: 'y', // horizontal scrollbar
         callbacks: {
+            onInit: function () {
+                myCustomFn(this);
+            },
             whileScrolling: function () {
                 myCustomFn(this);
                 readPercent(this);
@@ -60,11 +72,28 @@
             }
         }
     });
-    $('#sidebar-toc-content').mCustomScrollbar({
-        theme: 'minimal',
-        axis: 'y', // horizontal scrollbar
-        callbacks: {}
-    });
+    setButtonVisible('#return-top', false);
+    setButtonVisible('#return-bottom', true);
+    /**
+     * @description 侧边栏目录滚动条与目录跳转，pjax 切换页面后需要重新初始化
+     */
+    function initSidebarToc() {
+        const $toc = $('#sidebar-toc-content');
+        if ($toc.length && !$toc.children('.mCustomScrollBox').length) {
+            $toc.mCustomScrollbar({
+                theme: 'minimal',
+                axis: 'y', // horizontal scrollbar
+                callbacks: {}
+            });
+        }
+        $('.sidebar-toc-content .toc-link').off('click.fan').on('click.fan', function (e) {
+            e.preventDefault();
+            let _id = $(this).attr('href');
+            $('#content-outer').mCustomScrollbar('scrollTo', _id, {
+                scrollInertia: 500
+            });
+        });
+    }
 
     // $('figure.highlight').mCustomScrollbar({
     //     theme: 'minimal',
@@ -74,17 +103,6 @@
     //     },
     //     callbacks: {}
     // });
-
-    /**
-     * @description menu link scroll to content
-     */
-    $('.sidebar-toc-content .toc-link').on('click', function (e) {
-        e.preventDefault();
-        let _id = $(this).attr('href');
-        $('#content-outer').mCustomScrollbar('scrollTo', _id, {
-            scrollInertia: 500
-        });
-    });
 
     /**
      * @description 找到当前页面的位置，更改 active 目录
@@ -134,4 +152,7 @@
             easing: 'easeInQuart'
         });
     }
+
+    initSidebarToc();
+    window.fanBindScroll = initSidebarToc;
 }());

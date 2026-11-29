@@ -105,7 +105,7 @@
   border: 0.02rem solid $rgba-color;
 }
 #sidebar .author-info .author-info-avatar .author-info-avatar-img:hover {
-  animation: avatar 5s linear infinite;
+  animation: avatar 83.33s linear infinite;
 }
 #sidebar .author-info .author-info-name {
   margin-top: 0.16rem;

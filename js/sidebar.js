@@ -4,13 +4,17 @@
      * @let open true -展开状态; false -收缩状态
      */
     $('#side-button').on('click', function() {
-        let open = $('#side-button').hasClass('close');
+        let button = $('#side-button');
+        let icon = button.find('i');
+        let open = button.hasClass('close');
         if (open) {
-            $('#side-button').removeClass('close');
+            button.removeClass('close');
+            icon.removeClass('fa-arrow-left').addClass('fa-arrow-right');
             $('#sidebar').velocity('stop').velocity({ left: '-300px' }, 800, 'spring');
             $('#main-container').velocity('stop').velocity({ marginLeft: '0px' }, 800, 'spring');
         } else {
-            $('#side-button').addClass('close');
+            button.addClass('close');
+            icon.removeClass('fa-arrow-right').addClass('fa-arrow-left');
             $('#sidebar').velocity('stop').velocity({ left: '0px' }, 800, 'spring');
             $('#main-container').velocity('stop').velocity({ marginLeft: '300px' }, 800, 'spring');
         }
@@ -19,7 +23,7 @@
     /**
      * @description 文章详情页面侧边栏切换文章与概览
      */
-    $('.toggle-sidebar-info span').on('click', function() {
+    function toggleSidebarInfo() {
         let toggleText = $(this).attr('data-toggle');
         $(this).attr('data-toggle', $(this).text());
         $(this).text(toggleText);
@@ -102,15 +106,28 @@
         //         }
         //     });
         // }
-    });
-    /** 
+    }
+
+    /**
      * @description 为toc-link添加URI解码，适配Hexo 5.0.0+
      */
-    var list = document.getElementsByClassName('toc-link');
-    for (var i in list) {
-        if (list.hasOwnProperty(i)) {
-            var tochref = decodeURI(list[i].getAttribute('href'));
-            list[i].href = tochref;
+    function decodeTocLinks() {
+        var list = document.getElementsByClassName('toc-link');
+        for (var i in list) {
+            if (list.hasOwnProperty(i)) {
+                var tochref = decodeURI(list[i].getAttribute('href'));
+                list[i].href = tochref;
+            }
         }
     }
+
+    /**
+     * @description 侧边栏内容会被 pjax 整体替换，替换后需要重新绑定事件
+     */
+    window.fanBindSidebar = function () {
+        $('.toggle-sidebar-info span').off('click.fan').on('click.fan', toggleSidebarInfo);
+        decodeTocLinks();
+    };
+
+    window.fanBindSidebar();
 }());
