@@ -1,5 +1,6 @@
 (function () {
-    $('a.social-icon.search').on('click', function () {
+    $('a.social-icon.search').on('click', function (event) {
+        event.preventDefault();
         $('body').css('width', '100%');
         $('body').css('overflow', 'hidden');
         $('.search-dialog').velocity('stop').velocity('fadeIn', {

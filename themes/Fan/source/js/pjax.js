@@ -21,7 +21,7 @@
     }
 
     function isNavigable(link, event) {
-        if (!link) {
+        if (!link || !link.hasAttribute('href') || !link.getAttribute('href').trim()) {
             return false;
         }
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
