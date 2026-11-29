@@ -3,7 +3,7 @@
     nav#menu-inner
         each url, label in theme.menu
             - var name = label.toLocaleLowerCase();
-            a(class="menu-item" href=url)= __('menu.' + name)
+            a(class=name === 'home' ? 'menu-item home-menu-item' : 'menu-item' href=url data-no-pjax=(name === 'home'))= __('menu.' + name)
     div(class="right-info")
         if config.algolia_search.enable
             a(class="search social-icon")

@@ -48,7 +48,7 @@ music:
   loop: all
   order: list
   volume: 0.7
-  autoplay: true
+  autoplay: false
   mutex: true
   theme: #ad7a86
 #  listmaxheight: 340px
@@ -61,16 +61,16 @@ links:
   data:
     - url: https://github.com/FaythKong
       text: GitHub
-      icon: fa fa-github
-    - url: mailto:1352455745@qq.com
-      text: E-Mail
-      icon: fa fa-envelope
+      icon: fab fa-github
+    - url: https://space.bilibili.com/518898300
+      text: Bilibili
+      icon: fab fa-bilibili
     - url: https://x.com/liangsuo3
       text: twitter
-      icon: fa fa-twitter
+      icon: fab fa-twitter
     - url: https://www.youtube.com/@FaythKong
       text: youtube
-      icon: fa fa-youtube-play
+      icon: fab fa-youtube
 
 # busuanzi count for PV / UV in site
 busuanzi:
@@ -107,6 +107,7 @@ scripts:
   - /js/copy.js
   - /js/pjax.js
   - /js/music.js
+  - /js/welcome.js
 # post 配置
 post_meta:
   date_type: updated # created or updated

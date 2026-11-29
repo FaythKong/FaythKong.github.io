@@ -32,6 +32,8 @@ html(lang=config.language)
         include ./head.pug
         include ./config.pug
     body(data-password=page.password)
+        #welcome-screen(aria-label="Welcome KongFayth's home!")
+            .welcome-message Welcome KongFayth's home!~
         canvas(id="universe")
         //#body
         include sidebar.pug
@@ -46,6 +48,8 @@ html(lang=config.language)
                         block content
             #return-top.button-hover
                 i.fas.fa-arrow-up(aria-hidden="true")
+            #return-bottom.button-hover
+                i.fas.fa-arrow-down(aria-hidden="true")
             footer
                 include footer.pug
         include ./music.pug

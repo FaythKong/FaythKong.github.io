@@ -3,20 +3,22 @@
     /**
      * @description 监听滚动高度，是否显示返回顶部
      */
+    function setButtonVisible(selector, visible) {
+        var button = $(selector);
+        if (button.data('fan-visible') === visible) return;
+        button.data('fan-visible', visible);
+        button.velocity('stop').velocity({opacity: visible ? 1 : 0}, {
+            duration: 300,
+            display: visible ? 'block' : 'none'
+        });
+    }
+
     function myCustomFn(el) {
-        if (el.mcs.top < -600) {
-            if ($('#return-top').css('opacity') === '0') {
-                $('#return-top').velocity('stop').velocity({opacity: 1}, {
-                    duration: 500,
-                    display: 'block'
-                });
-            }
-        } else {
-            $('#return-top').velocity('stop').velocity({opacity: 0}, {
-                duration: 500,
-                display: 'none'
-            });
-        }
+        var topPct = el.mcs && Number(el.mcs.topPct);
+        var atTop = isFinite(topPct) ? topPct <= 0 : el.mcs.top >= -2;
+        var atBottom = isFinite(topPct) && topPct >= 100;
+        setButtonVisible('#return-top', !atTop);
+        setButtonVisible('#return-bottom', !atBottom);
     }
 
     /**
@@ -43,6 +45,13 @@
         });
     });
 
+    $('#return-bottom').on('click', function () {
+        $('#content-outer').mCustomScrollbar('scrollTo', 'bottom', {
+            scrollInertia: 1000,
+            scrollEasing: 'easeInOut'
+        });
+    });
+
     /**
      * @description 滚动条修饰 - jquery 插件
      */
@@ -50,6 +59,9 @@
         theme: 'minimal',
         axis: 'y', // horizontal scrollbar
         callbacks: {
+            onInit: function () {
+                myCustomFn(this);
+            },
             whileScrolling: function () {
                 myCustomFn(this);
                 readPercent(this);
@@ -60,6 +72,8 @@
             }
         }
     });
+    setButtonVisible('#return-top', false);
+    setButtonVisible('#return-bottom', true);
     /**
      * @description 侧边栏目录滚动条与目录跳转，pjax 切换页面后需要重新初始化
      */

@@ -32,11 +32,11 @@
     color $color-font
 
 // 返回顶部
-#return-top
+#return-top, #return-bottom
   opacity 0
   position fixed
   bottom calc(20px + 32px + 66px + 16px)
-  right 16px
+  right 32px
   width .4rem
   height .4rem
   line-height .4rem
@@ -45,3 +45,6 @@
   color $color-font
   cursor pointer
   z-index 9
+
+#return-bottom
+  bottom calc(20px + 32px + 66px + 16px - .4rem - 8px)
