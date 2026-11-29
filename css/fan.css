@@ -961,7 +961,7 @@ body .button-hover:hover::before {
     font-size: 13px;
     color: #fff;
     background: rgba(255,255,255,0.1);
-    cursor: ns-resize;
+    cursor: pointer;
     user-select: none;
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
@@ -1013,7 +1013,7 @@ body .button-hover:hover::before {
     height: 38px;
     padding: 0;
     justify-content: center;
-    cursor: ns-resize;
+    cursor: pointer;
     touch-action: none;
     border-radius: 6px 0 0 6px;
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -3160,7 +3160,7 @@ body .button-hover:hover::before {
     font-size: 13px;
     color: #fff;
     background: rgba(255,255,255,0.1);
-    cursor: ns-resize;
+    cursor: pointer;
     user-select: none;
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
@@ -3212,7 +3212,7 @@ body .button-hover:hover::before {
     height: 38px;
     padding: 0;
     justify-content: center;
-    cursor: ns-resize;
+    cursor: pointer;
     touch-action: none;
     border-radius: 6px 0 0 6px;
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -5356,7 +5356,7 @@ body .button-hover:hover::before {
     font-size: 13px;
     color: #fff;
     background: rgba(255,255,255,0.1);
-    cursor: ns-resize;
+    cursor: pointer;
     user-select: none;
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
@@ -5408,7 +5408,7 @@ body .button-hover:hover::before {
     height: 38px;
     padding: 0;
     justify-content: center;
-    cursor: ns-resize;
+    cursor: pointer;
     touch-action: none;
     border-radius: 6px 0 0 6px;
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;

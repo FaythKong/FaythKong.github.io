@@ -17,7 +17,7 @@
   font-size: 13px;
   color: $color-white;
   background: $rgba-color;
-  cursor: ns-resize;
+  cursor: pointer;
   user-select: none;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
@@ -69,7 +69,7 @@
   height: 38px;
   padding: 0;
   justify-content: center;
-  cursor: ns-resize;
+  cursor: pointer;
   touch-action: none;
   border-radius: 6px 0 0 6px;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
